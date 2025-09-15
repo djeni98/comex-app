@@ -15,6 +15,8 @@ public class Categoria {
     private Long id;
     private String nome;
 
+    private boolean ativa;
+
     public Categoria() {}
 
     public Long getId() {
@@ -33,11 +35,20 @@ public class Categoria {
         this.nome = nome;
     }
 
+    public boolean getAtiva() {
+        return ativa;
+    }
+
+    public void setAtiva(boolean ativa) {
+        this.ativa = ativa;
+    }
+
     @Override
     public String toString() {
         return "Categoria{" +
                 "id=" + id +
                 ", nome='" + nome + '\'' +
+                ", ativa=" + ativa +
                 '}';
     }
 }
