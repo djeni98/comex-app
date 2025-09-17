@@ -17,4 +17,13 @@ public class CategoriaService {
 
         return repository.save(categoria);
     }
+
+    public Categoria buscarPorId(Long id) {
+        var categoria = repository.findById(id);
+        if (categoria.isPresent()) {
+            return categoria.get();
+        }
+
+        return null;
+    }
 }

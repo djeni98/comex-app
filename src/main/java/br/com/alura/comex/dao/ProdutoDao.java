@@ -94,7 +94,7 @@ public class ProdutoDao {
                 if (!resultSet.wasNull()) {
                     Categoria categoria = monta(categoriaId, resultSet);
 
-                    produto.adicionaCategoria(categoria);
+                    // produto.adicionaCategoria(categoria);
                 }
             }
 
@@ -121,11 +121,11 @@ public class ProdutoDao {
 
         try (PreparedStatement comando = conexao.prepareStatement(sql)) {;
 
-            for (Categoria categoria : produto.getCategorias()) {
-                comando.setLong(1, produto.getId());
-                comando.setLong(2, categoria.getId());
-                comando.execute();
-            }
+            // for (Categoria categoria : produto.getCategorias()) {
+            //     comando.setLong(1, produto.getId());
+            //     comando.setLong(2, categoria.getId());
+            //     comando.execute();
+            // }
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao salvar categorias do produto.", e);
         }
@@ -154,7 +154,7 @@ public class ProdutoDao {
                 if (!resultSet.wasNull()) {
                     Categoria categoria = monta(categoriaId, resultSet);
 
-                    produto.adicionaCategoria(categoria);
+                    // produto.adicionaCategoria(categoria);
                 }
             }
 
