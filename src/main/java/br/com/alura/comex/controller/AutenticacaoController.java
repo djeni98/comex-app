@@ -8,8 +8,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.alura.comex.model.Usuario;
-import br.com.alura.comex.repository.UsuarioRepository;
+import br.com.alura.comex.service.AutenticacaoService;
 import jakarta.validation.Valid;
 
 @RestController
@@ -17,11 +16,11 @@ import jakarta.validation.Valid;
 public class AutenticacaoController {
 
     @Autowired
-    private UsuarioRepository repository;
+    private AutenticacaoService service;
 
     @PostMapping
-    public ResponseEntity<Usuario> efetuarLogin(@RequestBody @Valid LoginRequest request) {
-        var usuario = repository.findByEmail(request.getEmail());
+    public ResponseEntity<?> efetuarLogin(@RequestBody @Valid LoginRequest request) {
+        var usuario = service.loadUserByUsername(request.getEmail());
         return new ResponseEntity<>(usuario, HttpStatus.OK);
     }
 }
