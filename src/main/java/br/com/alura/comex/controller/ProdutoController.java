@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.alura.comex.dto.CadastrarProdutoRequestDTO;
 import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.model.Produto;
 import br.com.alura.comex.service.CategoriaService;
@@ -25,7 +26,7 @@ public class ProdutoController {
     private CategoriaService categoriaService;
  
     @PostMapping
-    public ResponseEntity<?> cadastrarProduto(@RequestBody @Valid CadastrarProdutoRequest request) {
+    public ResponseEntity<?> cadastrarProduto(@RequestBody @Valid CadastrarProdutoRequestDTO request) {
         Categoria categoria = categoriaService.buscarPorId(request.getIdCategoria());
         if (categoria == null) {
             return new ResponseEntity<>("idCategoria não corresponde a uma categoria válida", HttpStatus.BAD_REQUEST);

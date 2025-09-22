@@ -1,8 +1,8 @@
-package br.com.alura.comex.controller;
+package br.com.alura.comex.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
-public class LoginRequest {
+public class LoginRequestDTO {
     @NotBlank
     private String email;
 

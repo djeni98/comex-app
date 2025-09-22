@@ -1,11 +1,11 @@
-package br.com.alura.comex.controller;
+package br.com.alura.comex.dto;
 
 import br.com.alura.comex.model.Categoria;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public class CadastrarCategoriaRequest {
+public class CadastrarCategoriaRequestDTO {
     @NotNull
     @NotBlank
     @Size(min = 2, message = "não tem tamanho mínimo de 2")

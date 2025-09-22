@@ -1,9 +1,9 @@
-package br.com.alura.comex.controller;
+package br.com.alura.comex.dto;
 
-public class TokenResponse {
+public class TokenResponseDTO {
     private String accessToken;
 
-    public TokenResponse(String accessToken) {
+    public TokenResponseDTO(String accessToken) {
         this.accessToken = accessToken;
     }
 
