@@ -31,7 +31,7 @@ public class ProdutoController {
         Categoria categoria = categoriaService.buscarPorId(request.getIdCategoria());
         if (categoria == null) {
             return new ResponseEntity<>("idCategoria não corresponde a uma categoria válida", HttpStatus.BAD_REQUEST);
-        } else if (!categoria.getAtiva()) {
+        } else if (!categoria.isAtiva()) {
             return new ResponseEntity<>("idCategoria não corresponde a uma categoria ativa", HttpStatus.BAD_REQUEST);
         }
 

@@ -4,7 +4,11 @@ import br.com.alura.comex.model.Categoria;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 public class CadastrarCategoriaRequestDTO {
     @NotNull
     @NotBlank
@@ -16,13 +20,5 @@ public class CadastrarCategoriaRequestDTO {
         categoria.setNome(this.nome);
         categoria.setAtiva(true);
         return categoria;
-    }
-
-    public String getNome() {
-        return this.nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
     }
 }
