@@ -11,6 +11,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -28,6 +29,9 @@ public class Usuario implements UserDetails {
 
     private String email;
     private String senha;
+
+    @OneToOne
+    private Cliente cliente;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
