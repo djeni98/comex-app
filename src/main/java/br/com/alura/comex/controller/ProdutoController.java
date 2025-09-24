@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.alura.comex.dto.CadastrarProdutoRequestDTO;
+import br.com.alura.comex.dto.DetalharProdutoDTO;
 import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.model.Produto;
 import br.com.alura.comex.service.CategoriaService;
@@ -35,7 +36,7 @@ public class ProdutoController {
         }
 
         Produto produto = service.cadastrar(request.toProduto(), categoria);
-        return new ResponseEntity<>(produto, HttpStatus.OK);
+        return new ResponseEntity<>(new DetalharProdutoDTO(produto), HttpStatus.OK);
     }
     
 }

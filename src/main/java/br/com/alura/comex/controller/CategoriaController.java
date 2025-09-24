@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.alura.comex.dto.CadastrarCategoriaRequestDTO;
+import br.com.alura.comex.dto.DetalharCategoriaDTO;
 import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.service.CategoriaService;
 import jakarta.validation.Valid;
@@ -23,7 +24,6 @@ public class CategoriaController {
     @PostMapping
     public ResponseEntity<?> cadastrarCategoria(@RequestBody @Valid CadastrarCategoriaRequestDTO request) {
         Categoria categoria = service.cadastrar(request.toCategoria());
-
-        return new ResponseEntity<>(categoria, HttpStatus.OK);
+        return new ResponseEntity<>(new DetalharCategoriaDTO(categoria), HttpStatus.OK);
     }
 }
